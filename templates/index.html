@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Verificação Admin</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f8;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        /* Botão Confirmar Admin */
+        a button {
+            padding: 12px 30px;
+            font-size: 16px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        a button:hover {
+            background-color: #1e8449;
+        }
+
+        /* Vídeo estilizado */
+        img {
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            img {
+                width: 100%;
+                height: auto;
+            }
+
+            a button {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Verificação Admin</h1>
+    <p>Somente admins cadastrados no dataset podem avançar</p>
+    <img src="{{ url_for('video_feed') }}" alt="Verificação de Admin">
+    <a href="{{ url_for('check_admin') }}"><button>Confirmar Admin</button></a>
+</body>
+</html>
